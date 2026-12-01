@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "anti-cancer",
+    "label": "Anti-Cancer",
+    "listed_count_on_page": 130,
+    "formulation_count": 1,
+    "priced_count": 1,
+    "missing_price_count": 0,
+    "serial_min": 1,
+    "serial_max": 1,
+    "serial_contiguous": true,
+    "missing_serials": [],
+    "duplicate_serials": [],
+    "footnotes": ["Ceiling prices are in INR excluding GST."],
+    "dosage_forms": ["Injection"],
+    "as_on": "March 2026",
+    "source_url": "https://nppa.gov.in/uploads/example-anti-cancer.pdf",
+    "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "pdf_pages": 1,
+    "pdf_bytes": 1024
+  },
+  {
+    "slug": "cardio",
+    "label": "Cardio",
+    "listed_count_on_page": 66,
+    "formulation_count": 3,
+    "priced_count": 2,
+    "missing_price_count": 1,
+    "serial_min": 5,
+    "serial_max": 15,
+    "serial_contiguous": false,
+    "missing_serials": [],
+    "duplicate_serials": [],
+    "footnotes": ["Blank cell preserved as null."],
+    "dosage_forms": ["Injection", "Tablet"],
+    "as_on": "March 2026",
+    "source_url": "https://nppa.gov.in/uploads/example-cardio.pdf",
+    "source_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "pdf_pages": 1,
+    "pdf_bytes": 2048
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "nppa-anti-cancer",
+    "kind": "category_pdf",
+    "category": "anti-cancer",
+    "title": "Anti-Cancer Ceiling Price List",
+    "authority": "National Pharmaceutical Pricing Authority (NPPA)",
+    "url": "https://nppa.gov.in/uploads/example-anti-cancer.pdf",
+    "listing_url": "https://nppa.gov.in/en/therapeuticcategorywiseceilingpricelist",
+    "copyright_policy_url": "https://nppa.gov.in/en/copyrightpolicy",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "bytes": 1024,
+    "pages": 1,
+    "last_modified": null,
+    "etag": null,
+    "pdf_created_at": null,
+    "as_on": "March 2026",
+    "listing_updated_on": "26 Nov 2026",
+    "fetched_at": "2026-12-01T05:30:00Z"
+  },
+  {
+    "id": "nppa-cardio",
+    "kind": "category_pdf",
+    "category": "cardio",
+    "title": "Cardio Ceiling Price List",
+    "authority": "National Pharmaceutical Pricing Authority (NPPA)",
+    "url": "https://nppa.gov.in/uploads/example-cardio.pdf",
+    "listing_url": "https://nppa.gov.in/en/therapeuticcategorywiseceilingpricelist",
+    "copyright_policy_url": "https://nppa.gov.in/en/copyrightpolicy",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "bytes": 2048,
+    "pages": 1,
+    "last_modified": null,
+    "etag": null,
+    "pdf_created_at": null,
+    "as_on": "March 2026",
+    "listing_updated_on": "26 Nov 2026",
+    "fetched_at": "2026-12-01T05:30:00Z"
+  }
+]

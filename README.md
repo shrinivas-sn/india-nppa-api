@@ -39,3 +39,9 @@ To re-ingest the five NPPA therapeutic PDFs via PyMuPDF coordinate extraction:
 pip install -r ingest/requirements.txt
 npm run ingest
 ```
+
+## Licence
+
+Code: MIT (see LICENSE). Data: NIC / Government of India Copyright Policy (nppa.gov.in/en/copyrightpolicy): free reproduction in any format with accurate rendering, non-misleading context, and prominent source attribution
+
+Attribution: Source: National Pharmaceutical Pricing Authority (NPPA), Government of India (nppa.gov.in) — Therapeutic Category Wise Ceiling Price List under DPCO 2013. Reproduced free of charge without modification of meaning under the NPPA Copyright Policy.

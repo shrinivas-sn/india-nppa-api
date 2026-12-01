@@ -53,4 +53,12 @@ Decisions for `india-nppa-api`. Written before the code that follows them.
   - Headless Chromium Playwright verified all 6 portal routes on desktop (`1280x800`) and mobile (`390x844`) with `0px` horizontal overflow, `0` page/console errors, and working interactive search/category/playground/status flows.
 - **Pending (Stage 5+):** Live deployment (Vercel), post-deploy `prod-site-auditor`, and `public-apis` PR submission (stopped at `prod-audit-passed` per `api-idea-scout` §5).
 
+## 2026-12-01 — Live Deployment & `public-apis` Submission (Stage 5)
+
+- **GitHub & CI:** Created public repo `https://github.com/shrinivas-sn/india-nppa-api`, pushed `main`, verified GitHub Actions `ci.yml` (`46608524447` & `46608863311`) **PASS**.
+- **Vercel Production (`bom1`):** Deployed via `vercel --prod --yes` (`dpl_BzJVw2NLdd7uRAXV4YftAuVx9neJ`) to `https://india-nppa-api.vercel.app`.
+- **Live Verification (`@verifier`):** `run-checks.js --stage production` **13/14 PASS** (only deferred `gsc-file` awaiting owner Search Console verification post-PR merge), `verify-seo.mjs --live https://india-nppa-api.vercel.app` (`0 errors, 0 warnings`), and live HTTP `prod-site-auditor` probes (`200`, `CORS *`, `nosniff`, `Cache-Control: no-store` on `/health`, `400`/`404` envelopes, real `404` on unknown portal paths) **PASS**.
+- **`public-apis` Submission:** `run-checks.js --stage pre-pr --target public-apis/public-apis` **8/8 PASS**; opened PR [#9710](https://github.com/public-apis/public-apis/pull/9710) (`shrinivas-sn:add-india-nppa-api` -> `public-apis:master`).
+
+
 

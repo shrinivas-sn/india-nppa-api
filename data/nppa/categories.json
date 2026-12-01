@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "anti-cancer",
+    "label": "Anti-Cancer",
+    "listed_count_on_page": 131,
+    "formulation_count": 131,
+    "priced_count": 131,
+    "missing_price_count": 0,
+    "serial_min": 1,
+    "serial_max": 131,
+    "serial_contiguous": true,
+    "missing_serials": [],
+    "duplicate_serials": [],
+    "footnotes": [
+      "*As on March, 2026",
+      "Please note these are generic molecule names. Pharma companies sell them under various Brand Names.",
+      "The above medicines may also be used for other therapeutic categories as per the advice of the medical practitioner."
+    ],
+    "dosage_forms": [
+      "Capsule",
+      "Injection",
+      "Oral Liquid",
+      "Powder for Injection",
+      "Solution",
+      "Tablet"
+    ],
+    "as_on": "March 2026",
+    "source_url": "https://nppa.gov.in/storage/uploads/pdf/2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "source_sha256": "65c33e1776ea8552c41030582e9bce9ffaa8b8be7f12ff4332d26a875d847cfe",
+    "pdf_pages": 15,
+    "pdf_bytes": 477927
+  },
+  {
+    "slug": "cardio",
+    "label": "Cardio",
+    "listed_count_on_page": 66,
+    "formulation_count": 66,
+    "priced_count": 66,
+    "missing_price_count": 0,
+    "serial_min": 1,
+    "serial_max": 66,
+    "serial_contiguous": true,
+    "missing_serials": [],
+    "duplicate_serials": [],
+    "footnotes": [
+      "*As on March, 2026"
+    ],
+    "dosage_forms": [
+      "Capsule",
+      "Injection",
+      "Oral Liquid",
+      "Tablet"
+    ],
+    "as_on": "March 2026",
+    "source_url": "https://nppa.gov.in/storage/uploads/pdf/2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "source_sha256": "8ce7d0a8216104958f049c9442da12f5b4e125b10af45824f2a6cbc7c342095d",
+    "pdf_pages": 8,
+    "pdf_bytes": 1016575
+  },
+  {
+    "slug": "anti-diabetes",
+    "label": "Anti-Diabetes",
+    "listed_count_on_page": 11,
+    "formulation_count": 11,
+    "priced_count": 11,
+    "missing_price_count": 0,
+    "serial_min": 1,
+    "serial_max": 11,
+    "serial_contiguous": true,
+    "missing_serials": [],
+    "duplicate_serials": [],
+    "footnotes": [
+      "*As on March, 2026",
+      "Please note these are generic molecule names. Pharma companies sell them under various Brand Names.",
+      "The above medicines may also be used for other therapeutic categories as per the advice of the medical practitioner."
+    ],
+    "dosage_forms": [
+      "Injection",
+      "Tablet"
+    ],
+    "as_on": "March 2026",
+    "source_url": "https://nppa.gov.in/storage/uploads/pdf/2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "source_sha256": "fd23814ae3a0009a0d8d6e14d079ff3e72605edfae6041e3529ccd988f311e62",
+    "pdf_pages": 3,
+    "pdf_bytes": 401697
+  },
+  {
+    "slug": "anti-hiv",
+    "label": "Anti-HIV",
+    "listed_count_on_page": 29,
+    "formulation_count": 29,
+    "priced_count": 29,
+    "missing_price_count": 0,
+    "serial_min": 1,
+    "serial_max": 29,
+    "serial_contiguous": true,
+    "missing_serials": [],
+    "duplicate_serials": [],
+    "footnotes": [
+      "*As on March, 2026",
+      "Please note these are generic molecule names. Pharma companies sell them under various Brand Names.",
+      "The above medicines may also be used for other therapeutic categories as per the advice of the medical practitioner."
+    ],
+    "dosage_forms": [
+      "Capsule",
+      "Oral Liquid",
+      "Tablet"
+    ],
+    "as_on": "March 2026",
+    "source_url": "https://nppa.gov.in/storage/uploads/pdf/2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "source_sha256": "d7ce77c499e863b37edadc4cc13ec74e57af6b8e9c9ed5eea4e9fdc554cf73b0",
+    "pdf_pages": 5,
+    "pdf_bytes": 368795
+  },
+  {
+    "slug": "anti-tb",
+    "label": "Anti-TB",
+    "listed_count_on_page": 30,
+    "formulation_count": 30,
+    "priced_count": 30,
+    "missing_price_count": 0,
+    "serial_min": 1,
+    "serial_max": 30,
+    "serial_contiguous": true,
+    "missing_serials": [],
+    "duplicate_serials": [],
+    "footnotes": [
+      "*As on March, 2026",
+      "Please note these are generic molecule names. Pharma companies sell them under various Brand Names.",
+      "The above medicines may also be used for other therapeutic categories as per the advice of the medical practitioner."
+    ],
+    "dosage_forms": [
+      "Capsule",
+      "Injection",
+      "Oral Liquid",
+      "Other",
+      "Powder for Injection",
+      "Tablet"
+    ],
+    "as_on": "March 2026",
+    "source_url": "https://nppa.gov.in/storage/uploads/pdf/2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "source_sha256": "961f0c688d441d158cfb7b17e5b55cd687cf14696e7053741dd85c30e48cad99",
+    "pdf_pages": 5,
+    "pdf_bytes": 362753
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "dataset": "india-nppa-ceiling-prices",
+  "scope": "Covers the five therapeutic category ceiling price PDFs published on nppa.gov.in (Anti-Cancer, Cardio, Anti-Diabetes, Anti-HIV, Anti-TB), which are a subset of the roughly 935 DPCO 2013 scheduled formulations (the remainder appear in Gazette S.O. notifications).",
+  "authority": "National Pharmaceutical Pricing Authority (NPPA), Department of Pharmaceuticals, Ministry of Chemicals & Fertilizers, Government of India",
+  "listing_url": "https://nppa.gov.in/en/therapeuticcategorywiseceilingpricelist",
+  "listing_updated_on": "26 Nov 2026",
+  "copyright_policy_url": "https://nppa.gov.in/en/copyrightpolicy",
+  "attribution": "Source: National Pharmaceutical Pricing Authority (NPPA), Government of India (nppa.gov.in) — Therapeutic Category Wise Ceiling Price List under DPCO 2013. Reproduced free of charge without modification of meaning under the NPPA Copyright Policy.",
+  "disclaimer": "Ceiling prices are in INR excluding GST (DPCO 2013) as published by NPPA for scheduled formulations and are provided for informational reference only. This API is not medical, clinical, or legal advice; verify active notifications on nppa.gov.in.",
+  "price_unit": "INR excluding GST",
+  "fetched_at": "2026-12-01T05:41:53.832Z",
+  "counts": {
+    "categories": 5,
+    "formulations": 267,
+    "priced_formulations": 267,
+    "missing_price_formulations": 0,
+    "sources": 5
+  },
+  "dosage_forms": [
+    "Capsule",
+    "Injection",
+    "Oral Liquid",
+    "Other",
+    "Powder for Injection",
+    "Solution",
+    "Tablet"
+  ]
+}

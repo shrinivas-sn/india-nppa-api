@@ -60,5 +60,15 @@ Decisions for `india-nppa-api`. Written before the code that follows them.
 - **Live Verification (`@verifier`):** `run-checks.js --stage production` **13/14 PASS** (only deferred `gsc-file` awaiting owner Search Console verification post-PR merge), `verify-seo.mjs --live https://india-nppa-api.vercel.app` (`0 errors, 0 warnings`), and live HTTP `prod-site-auditor` probes (`200`, `CORS *`, `nosniff`, `Cache-Control: no-store` on `/health`, `400`/`404` envelopes, real `404` on unknown portal paths) **PASS**.
 - **`public-apis` Submission:** `run-checks.js --stage pre-pr --target public-apis/public-apis` **8/8 PASS**; opened PR [#9710](https://github.com/public-apis/public-apis/pull/9710) (`shrinivas-sn:add-india-nppa-api` -> `public-apis:master`).
 
+## 2026-12-01 — NPPA Source Date Check (Task 2.3)
+
+- Checked `https://nppa.gov.in/en/therapeuticcategorywiseceilingpricelist` (`Last Updated On: 26 Nov 2026`) and issued `HEAD` requests on all 5 linked category PDFs on 2026-12-01:
+  - `anti-cancer`: `Last-Modified: Wed, 06 May 2026 09:48:09 GMT`, `ETag: "74ae7-651230fae51a6"`, `Content-Length: 477927` (`as_on: "March 2026"`)
+  - `cardio`: `Last-Modified: Wed, 06 May 2026 06:20:02 GMT`, `ETag: "f82ff-65120276e6ca1"`, `Content-Length: 1016575` (`as_on: "March 2026"`)
+  - `anti-diabetes`: `Last-Modified: Wed, 06 May 2026 10:13:30 GMT`, `ETag: "62121-651236a5cf6ba"`, `Content-Length: 401697` (`as_on: "March 2026"`)
+  - `anti-hiv`: `Last-Modified: Wed, 06 May 2026 10:13:14 GMT`, `ETag: "5a09b-65123696e11e1"`, `Content-Length: 368795` (`as_on: "March 2026"`)
+  - `anti-tb`: `Last-Modified: Wed, 06 May 2026 09:48:17 GMT`, `ETag: "58901-651231031e97b"`, `Content-Length: 362753` (`as_on: "March 2026"`)
+- All 5 URLs, ETags, byte lengths, and `Last-Modified` timestamps match `/v1/sources` identically. No newer PDFs exist on NPPA; `as_on: "March 2026"` is current.
+
 
 

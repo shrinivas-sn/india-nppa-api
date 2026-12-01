@@ -1,0 +1,47 @@
+name: nppa-ceiling-prices-check
+on:
+  schedule:
+    - cron: '15 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-and-ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r ingest/requirements.txt
+      - run: npm ci --no-audit --no-fund
+      - name: Check upstream NPPA PDFs
+        id: check
+        run: |
+          OUT=$(node ingest/ingest.js --check-only)
+          echo "$OUT"
+          if echo "$OUT" | grep -q '"unchanged": true'; then
+            echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "unchanged=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Re-ingest on upstream change
+        if: steps.check.outputs.unchanged == 'false'
+        run: |
+          npm run ingest
+          npm test
+      - name: Commit updated data
+        if: steps.check.outputs.unchanged == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nppa/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): sync NPPA therapeutic ceiling price dataset"
+            git push
+          fi

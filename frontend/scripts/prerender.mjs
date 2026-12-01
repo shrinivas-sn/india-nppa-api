@@ -6,7 +6,7 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { createServer, loadEnv } from 'vite';
 import { resolveSiteUrl } from './site-url.mjs';
-import { buildLlmsTxt, buildLlmsFullTxt, buildOpenApiSpec, stripHtml } from './geo.mjs';
+import { buildLlmsTxt, buildLlmsFullTxt, buildOpenApiSpec, buildTechArticleJsonLd, buildBreadcrumbListJsonLd, stripHtml } from './geo.mjs';
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(projectDir, 'dist');
@@ -33,12 +33,13 @@ try {
   const { SITE_NAME } = await vite.ssrLoadModule('/src/content/site.js');
   const snapshot = JSON.parse(await fs.readFile(path.join(projectDir, 'src', 'generated', 'snapshot.json'), 'utf8'));
 
+  const buildDate = new Date().toISOString().slice(0, 10);
   const mainPages = [
     { route: '/', file: path.join(distDir, 'index.html'), includeWebApi: true },
-    { route: '/docs', file: path.join(distDir, 'docs', 'index.html') },
-    { route: '/playground', file: path.join(distDir, 'playground', 'index.html') },
-    { route: '/guides', file: path.join(distDir, 'guides', 'index.html') },
-    { route: '/status', file: path.join(distDir, 'status', 'index.html') },
+    { route: '/docs', file: path.join(distDir, 'docs', 'index.html'), includeWebApi: true, breadcrumbLabel: 'API Documentation' },
+    { route: '/playground', file: path.join(distDir, 'playground', 'index.html'), breadcrumbLabel: 'API Playground' },
+    { route: '/guides', file: path.join(distDir, 'guides', 'index.html'), breadcrumbLabel: 'Guides' },
+    { route: '/status', file: path.join(distDir, 'status', 'index.html'), breadcrumbLabel: 'Status' },
   ].map((page) => ({ ...page, ...PAGE_META[page.route] }));
 
   const guidePages = GUIDES.map((guide) => ({
@@ -46,17 +47,7 @@ try {
     file: path.join(distDir, 'guides', guide.id, 'index.html'),
     title: guide.seoTitle || guide.title,
     description: guide.summary,
-    article: {
-      '@context': 'https://schema.org',
-      '@type': 'TechArticle',
-      headline: guide.title,
-      description: guide.summary,
-      datePublished: guide.date,
-      inLanguage: 'en-IN',
-      author: { '@type': 'Organization', name: SITE_NAME },
-      publisher: { '@type': 'Organization', name: SITE_NAME },
-      ...(siteUrl ? { mainEntityOfPage: `${siteUrl}/guides/${guide.id}`, image: `${siteUrl}/og-image.png` } : {}),
-    },
+    article: buildTechArticleJsonLd({ guide, siteName: SITE_NAME, siteUrl, buildDate }),
   }));
 
   const allPages = [...mainPages, ...guidePages];
@@ -100,6 +91,10 @@ try {
     }
     if (page.article) {
       set('</head>', `  <script type="application/ld+json">${JSON.stringify(page.article)}</script>\n  </head>`);
+    }
+    if (page.breadcrumbLabel && siteUrl) {
+      const bc = buildBreadcrumbListJsonLd({ route: page.route, label: page.breadcrumbLabel, siteUrl });
+      set('</head>', `  <script type="application/ld+json">${JSON.stringify(bc)}</script>\n  </head>`);
     }
     return output.replace(/__SITE_URL__/g, siteUrl || '');
   }

@@ -50,3 +50,25 @@ test('dist contains valid openapi.json 3.1.0', () => {
   assert.equal(spec.openapi, '3.1.0');
   assert.ok(Object.keys(spec.paths).length > 0);
 });
+
+test('dist contains TechArticle with dateModified, BreadcrumbList, WebAPI on docs, and Last updated text', () => {
+  const docsHtml = fs.readFileSync(path.join(distDir, 'docs', 'index.html'), 'utf8');
+  assert.ok(docsHtml.includes('"@type": "WebAPI"') || docsHtml.includes('"@type":"WebAPI"'));
+  assert.ok(docsHtml.includes('"@type":"BreadcrumbList"'));
+
+  for (const sub of ['playground', 'status', 'guides']) {
+    const subHtml = fs.readFileSync(path.join(distDir, sub, 'index.html'), 'utf8');
+    assert.ok(subHtml.includes('"@type":"BreadcrumbList"'), `${sub} missing BreadcrumbList`);
+  }
+
+  const statusHtml = fs.readFileSync(path.join(distDir, 'status', 'index.html'), 'utf8');
+  assert.match(statusHtml, /Last updated:\s*\d{2} [A-Z][a-z]{2} \d{4}/);
+
+  const guidesDir = path.join(distDir, 'guides');
+  const firstGuide = fs.readdirSync(guidesDir).find((name) => fs.statSync(path.join(guidesDir, name)).isDirectory());
+  assert.ok(firstGuide, 'missing guide dir');
+  const guideHtml = fs.readFileSync(path.join(guidesDir, firstGuide, 'index.html'), 'utf8');
+  assert.ok(guideHtml.includes('"@type":"TechArticle"'));
+  assert.ok(guideHtml.includes('"dateModified"'));
+  assert.match(guideHtml, /Last updated:\s*\d{2} [A-Z][a-z]{2} \d{4}/);
+});

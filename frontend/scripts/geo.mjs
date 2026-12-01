@@ -161,3 +161,30 @@ export function buildOpenApiSpec({ manifest }) {
     },
   };
 }
+
+export function buildTechArticleJsonLd({ guide, siteName, siteUrl, buildDate }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: guide.title,
+    description: guide.summary,
+    datePublished: guide.date,
+    dateModified: buildDate,
+    inLanguage: 'en-IN',
+    author: { '@type': 'Organization', name: siteName },
+    publisher: { '@type': 'Organization', name: siteName },
+    ...(siteUrl ? { mainEntityOfPage: `${siteUrl}/guides/${guide.id}`, image: `${siteUrl}/og-image.png` } : {}),
+  };
+}
+
+export function buildBreadcrumbListJsonLd({ route, label, siteUrl }) {
+  const base = (siteUrl || '').replace(/\/+$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', ...(base ? { item: `${base}/` } : {}) },
+      { '@type': 'ListItem', position: 2, name: label, ...(base ? { item: `${base}${route}` } : {}) },
+    ],
+  };
+}

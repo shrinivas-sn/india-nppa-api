@@ -2,6 +2,13 @@ import React, { useEffect, useState } from 'react';
 import StatusBadge from '../components/StatusBadge.jsx';
 import snapshot from '../generated/snapshot.json' with { type: 'json' };
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function formatDisplayDate(value) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return String(value || '');
+  return `${String(d.getUTCDate()).padStart(2, '0')} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
 export default function StatusPage() {
   const [healthState, setHealthState] = useState('operational');
   const [meta, setMeta] = useState(snapshot.meta);
@@ -50,6 +57,7 @@ export default function StatusPage() {
           <p className="hero-lead">
             Live /health, /v1/meta, and /v1/sources verification against the five NPPA therapeutic PDFs.
           </p>
+          <p style={{ fontSize: '0.88rem', opacity: 0.78, margin: '4px 0 0' }}>{`Last updated: ${formatDisplayDate(meta.fetched_at)}`}</p>
         </div>
         <StatusBadge status={healthState} />
       </div>

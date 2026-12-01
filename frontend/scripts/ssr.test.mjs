@@ -133,3 +133,20 @@ test('openapi.json lists every api.json route path', async () => {
     assert.ok(spec.paths[cleanPath]?.get, `missing GET ${cleanPath}`);
   }
 });
+
+test('guide pages include TechArticle JSON-LD', async () => {
+  const { buildTechArticleJsonLd, buildBreadcrumbListJsonLd } = await import('./geo.mjs');
+  const guidesMod = await vite.ssrLoadModule('/src/content/guidesData.js');
+  const siteMod = await vite.ssrLoadModule('/src/content/site.js');
+  const g = guidesMod.GUIDES[0];
+  const ld = buildTechArticleJsonLd({ guide: g, siteName: siteMod.SITE_NAME, siteUrl: 'https://example.org', buildDate: '2026-12-01' });
+  assert.equal(ld['@type'], 'TechArticle');
+  assert.equal(ld.headline, g.title);
+  assert.equal(ld.datePublished, g.date);
+  assert.equal(ld.dateModified, '2026-12-01');
+  assert.equal(ld.author['@type'], 'Organization');
+  assert.equal(ld.publisher['@type'], 'Organization');
+  const bc = buildBreadcrumbListJsonLd({ route: '/docs', label: 'API Documentation', siteUrl: 'https://example.org' });
+  assert.equal(bc['@type'], 'BreadcrumbList');
+  assert.equal(bc.itemListElement.length, 2);
+});

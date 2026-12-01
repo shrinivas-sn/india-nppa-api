@@ -119,3 +119,17 @@ test('writes llms.txt with name, every api route, and licence', async () => {
   });
   assert.ok(full.includes('API Documentation') && full.includes(guidesMod.GUIDES[0].title));
 });
+
+test('openapi.json lists every api.json route path', async () => {
+  const { buildOpenApiSpec } = await import('./geo.mjs');
+  const manifest = JSON.parse(fs.readFileSync(path.resolve(projectDir, '..', 'api.json'), 'utf8'));
+  const spec = buildOpenApiSpec({ manifest });
+  assert.equal(spec.openapi, '3.1.0');
+  assert.equal(spec.info.title, manifest.name);
+  assert.equal(spec.info.description, manifest.one_liner);
+  assert.equal(spec.servers[0].url, manifest.deploy.api_base_url);
+  for (const r of manifest.routes.filter((x) => x.kind === 'api')) {
+    const cleanPath = r.path.split('?')[0];
+    assert.ok(spec.paths[cleanPath]?.get, `missing GET ${cleanPath}`);
+  }
+});

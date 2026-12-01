@@ -44,3 +44,9 @@ test('dist contains llms.txt and llms-full.txt', () => {
   assert.ok(llms.includes('/openapi.json'));
   assert.ok(full.includes('## Documentation Page (/docs)'));
 });
+
+test('dist contains valid openapi.json 3.1.0', () => {
+  const spec = JSON.parse(fs.readFileSync(path.join(distDir, 'openapi.json'), 'utf8'));
+  assert.equal(spec.openapi, '3.1.0');
+  assert.ok(Object.keys(spec.paths).length > 0);
+});

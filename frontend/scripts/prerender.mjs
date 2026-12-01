@@ -6,7 +6,7 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { createServer, loadEnv } from 'vite';
 import { resolveSiteUrl } from './site-url.mjs';
-import { buildLlmsTxt, buildLlmsFullTxt, stripHtml } from './geo.mjs';
+import { buildLlmsTxt, buildLlmsFullTxt, buildOpenApiSpec, stripHtml } from './geo.mjs';
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(projectDir, 'dist');
@@ -157,6 +157,7 @@ try {
   const portalUrl = siteUrl || manifest.deploy?.portal_url || '';
   await fs.writeFile(path.join(distDir, 'llms.txt'), buildLlmsTxt({ manifest, guides: GUIDES, portalUrl }));
   await fs.writeFile(path.join(distDir, 'llms-full.txt'), buildLlmsFullTxt({ manifest, guides: GUIDES, portalUrl, docsBody, guideBodies }));
+  await fs.writeFile(path.join(distDir, 'openapi.json'), `${JSON.stringify(buildOpenApiSpec({ manifest }), null, 2)}\n`);
 
   console.log(`[prerender] Rendered ${allPages.length} pages and 404.html.`);
 } finally {

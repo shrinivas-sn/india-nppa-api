@@ -62,3 +62,102 @@ export function buildLlmsFullTxt({ manifest, guides = [], portalUrl, docsBody = 
   }
   return `${sections.join('\n')}\n`;
 }
+
+export function buildOpenApiSpec({ manifest }) {
+  const apiBase = (manifest?.deploy?.api_base_url || manifest?.deploy?.portal_url || '').replace(/\/+$/, '');
+  const apiRoutes = (manifest?.routes || []).filter((r) => r.kind === 'api');
+
+  const queryParamsByPath = new Map();
+  for (const r of apiRoutes) {
+    const [cleanPath, queryStr = ''] = r.path.split('?');
+    if (!queryParamsByPath.has(cleanPath)) queryParamsByPath.set(cleanPath, new Set());
+    if (queryStr) {
+      for (const pair of queryStr.split('&')) {
+        const key = pair.split('=')[0];
+        if (key) queryParamsByPath.get(cleanPath).add(key);
+      }
+    }
+  }
+
+  const paths = {};
+  for (const [cleanPath, paramSet] of queryParamsByPath.entries()) {
+    const parameters = [...paramSet].map((name) => ({
+      name,
+      in: 'query',
+      required: false,
+      schema: { type: 'string' },
+    }));
+    paths[cleanPath] = {
+      get: {
+        summary: `GET ${cleanPath}`,
+        ...(parameters.length ? { parameters } : {}),
+        responses: {
+          '200': {
+            description: 'Successful JSON response',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/SuccessEnvelope' },
+              },
+            },
+          },
+          '400': {
+            description: 'Invalid request parameter',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/ErrorEnvelope' },
+              },
+            },
+          },
+          '404': {
+            description: 'Resource not found',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/ErrorEnvelope' },
+              },
+            },
+          },
+        },
+      },
+    };
+  }
+
+  return {
+    openapi: '3.1.0',
+    info: {
+      title: manifest.name,
+      version: '1.0.0',
+      description: manifest.one_liner,
+      license: { name: manifest.source?.license || 'MIT' },
+    },
+    servers: [{ url: apiBase }],
+    paths,
+    components: {
+      schemas: {
+        SuccessEnvelope: {
+          type: 'object',
+          required: ['success', 'data', 'meta'],
+          properties: {
+            success: { type: 'boolean' },
+            data: {},
+            meta: { type: 'object' },
+          },
+        },
+        ErrorEnvelope: {
+          type: 'object',
+          required: ['success', 'error'],
+          properties: {
+            success: { type: 'boolean', const: false },
+            error: {
+              type: 'object',
+              required: ['code', 'message'],
+              properties: {
+                code: { type: 'string' },
+                message: { type: 'string' },
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+}

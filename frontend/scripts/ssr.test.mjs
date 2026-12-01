@@ -97,3 +97,25 @@ test('ErrorBoundary wraps cleanly when no child throws', () => {
   const html = renderToString(h(mod.errorBoundary.default, null, h('p', null, 'Safe child')));
   assert.ok(html.includes('Safe child'));
 });
+
+test('writes llms.txt with name, every api route, and licence', async () => {
+  const { buildLlmsTxt, buildLlmsFullTxt, stripHtml } = await import('./geo.mjs');
+  const manifest = JSON.parse(fs.readFileSync(path.resolve(projectDir, '..', 'api.json'), 'utf8'));
+  const guidesMod = await vite.ssrLoadModule('/src/content/guidesData.js');
+  const txt = buildLlmsTxt({ manifest, guides: guidesMod.GUIDES, portalUrl: manifest.deploy.portal_url });
+  assert.ok(txt.startsWith(`# ${manifest.name}\n`), 'starts with # name');
+  assert.ok(txt.includes(`> ${manifest.one_liner}`), 'includes one_liner');
+  assert.ok(txt.includes(manifest.source.license), 'includes licence');
+  assert.ok(txt.includes('/openapi.json'), 'links openapi.json');
+  for (const r of manifest.routes.filter((x) => x.kind === 'api')) {
+    assert.ok(txt.includes(r.path), `missing route ${r.path}`);
+  }
+  const full = buildLlmsFullTxt({
+    manifest,
+    guides: guidesMod.GUIDES,
+    portalUrl: manifest.deploy.portal_url,
+    docsBody: stripHtml('<h1>API Documentation</h1><p>Details</p>'),
+    guideBodies: guidesMod.GUIDES.map((g) => ({ id: g.id, title: g.title, text: g.summary })),
+  });
+  assert.ok(full.includes('API Documentation') && full.includes(guidesMod.GUIDES[0].title));
+});

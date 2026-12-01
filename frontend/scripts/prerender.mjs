@@ -6,6 +6,7 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { createServer, loadEnv } from 'vite';
 import { resolveSiteUrl } from './site-url.mjs';
+import { buildLlmsTxt, buildLlmsFullTxt, stripHtml } from './geo.mjs';
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(projectDir, 'dist');
@@ -112,8 +113,17 @@ try {
       ),
     );
 
+  let docsBody = '';
+  const guideBodies = [];
   for (const page of allPages) {
-    const html = renderHead(template.replace('<div id="root"></div>', `<div id="root">${render(page.route)}</div>`), page);
+    const bodyHtml = render(page.route);
+    if (page.route === '/docs') docsBody = stripHtml(bodyHtml);
+    if (page.route.startsWith('/guides/')) {
+      const id = page.route.slice('/guides/'.length);
+      const guide = GUIDES.find((g) => g.id === id);
+      guideBodies.push({ id, title: guide?.title || id, text: stripHtml(bodyHtml) });
+    }
+    const html = renderHead(template.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`), page);
     await fs.mkdir(path.dirname(page.file), { recursive: true });
     await fs.writeFile(page.file, html);
   }
@@ -142,6 +152,11 @@ try {
     await fs.rm(path.join(distDir, 'sitemap.xml'), { force: true });
     await fs.rm(path.join(distDir, 'robots.txt'), { force: true });
   }
+
+  const manifest = JSON.parse(await fs.readFile(path.resolve(projectDir, '..', 'api.json'), 'utf8'));
+  const portalUrl = siteUrl || manifest.deploy?.portal_url || '';
+  await fs.writeFile(path.join(distDir, 'llms.txt'), buildLlmsTxt({ manifest, guides: GUIDES, portalUrl }));
+  await fs.writeFile(path.join(distDir, 'llms-full.txt'), buildLlmsFullTxt({ manifest, guides: GUIDES, portalUrl, docsBody, guideBodies }));
 
   console.log(`[prerender] Rendered ${allPages.length} pages and 404.html.`);
 } finally {

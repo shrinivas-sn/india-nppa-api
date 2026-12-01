@@ -36,3 +36,11 @@ test('dist contains prerendered pages, og-image, sitemap, robots, and 404.html w
   assert.match(notFound, /<meta name="robots" content="noindex"/i);
   assert.doesNotMatch(notFound, /<link rel="canonical"/i);
 });
+
+test('dist contains llms.txt and llms-full.txt', () => {
+  const llms = fs.readFileSync(path.join(distDir, 'llms.txt'), 'utf8');
+  const full = fs.readFileSync(path.join(distDir, 'llms-full.txt'), 'utf8');
+  assert.match(llms, /^# /);
+  assert.ok(llms.includes('/openapi.json'));
+  assert.ok(full.includes('## Documentation Page (/docs)'));
+});

@@ -41,3 +41,16 @@ Decisions for `india-nppa-api`. Written before the code that follows them.
 - **Manifest (`api.json`):** `deploy.portal_url`, `deploy.api_base_url`, `repo`, `routes`, and `submission.targets` stay `null` / `[]` until live deployment per `india-petroleum-api` convention so un-deployed guessed URLs are never probed.
 - **Implementation Workflow Choice (Stage 4b/4c):** Executing via a `swarm` parallel build (`@ingest-data`, `@backend`, `@frontend`) using TDD (`superpowers:test-driven-development`) with an independent `@verifier` running quality gates and live protocol/browser verification before final `DOCS` sign-off.
 
+## 2026-12-01 — Quality Gates & Verification Audit (Stage 4d & 4e)
+
+- **Ingestion (`6e0010a`):** PyMuPDF outer cell-rectangle + span parser (`ingest/parse_nppa.py`) extracted **267 formulations** (`267` priced `> 0`, `0` missing, `0` skipped, `0` zero prices) across all 5 NPPA lists (`as_on: "March 2026"`, listing `Last Updated On: 26 Nov 2026`) with 100% `1..N` serial continuity: `anti-cancer` (`131/131`), `cardio` (`66/66`, including Aspirin 75 mg = `₹0.36`), `anti-diabetes` (`11/11`, serial 10 resolved), `anti-hiv` (`29/29`, serials 15/24/25/26/28 resolved), and `anti-tb` (`30/30`, all 5 un-numbered rows resolved). Live license verified at `https://nppa.gov.in/en/copyrightpolicy`.
+- **Quality Gates (`§4d`) & Fix Cycle:**
+  - Independent `@verifier` detected one live-server bug (`backend/src/app.js:87` `express.static` missing `redirect: false`, causing 301 `/docs` -> `/docs/`), fixed by `@backend` in `b97cd52` with a regression test.
+  - Re-verification after `b97cd52`: `npm run verify` exited `0` (`17/17` ingest+backend tests across 6 suites, `3/3` Python unittest, `4/4` frontend tests, `1/1` dist build test, `verify:seo` `8 pages from the sitemap, 0 errors, 0 warnings`), `manifest.js validate`: `valid`, `real-data-gate`: `PASS (0 finding(s))`, `portal-routing-config`: `PASS`, `docs-route-parity`: `PASS`, `guide-claims`: `PASS`, `page-meta`: `PASS`, `sitemap`: `PASS`, `robots`: `PASS`, `no-ai-slop`: `PASS`, `no-ai-slop-writing`: `PASS`, `security-review`: `PASS`, `prod-bug-auditor`: `PASS`.
+- **Live Runtime, PDF Spot-Check & Playwright (`§4e`):**
+  - HTTP protocol probes verified keyless `200`, `Access-Control-Allow-Origin: *`, `X-Content-Type-Options: nosniff`, `Cache-Control: no-store` on `/health`, `400 INVALID_PARAM`, `404 UNKNOWN_CATEGORY` / `NOT_FOUND` JSON on `/v1/*`, and `404` HTML on unknown portal paths.
+  - Spot-checked 5 non-first rows directly against raw PDFs (`anti-cancer-045`, `cardio-025`, `anti-hiv-015`, `anti-diabetes-010`, `anti-tb-028`) with 100% match.
+  - Headless Chromium Playwright verified all 6 portal routes on desktop (`1280x800`) and mobile (`390x844`) with `0px` horizontal overflow, `0` page/console errors, and working interactive search/category/playground/status flows.
+- **Pending (Stage 5+):** Live deployment (Vercel), post-deploy `prod-site-auditor`, and `public-apis` PR submission (stopped at `prod-audit-passed` per `api-idea-scout` §5).
+
+

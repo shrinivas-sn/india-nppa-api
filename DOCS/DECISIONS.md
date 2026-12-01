@@ -8,3 +8,34 @@ Decisions for `india-nppa-api`. Written before the code that follows them.
 - **Tech stack:** Node.js >=22 + Express 5 (`"type": "module"`), `cors`, `express-rate-limit`, React 18 + Vite 5 + `react-router-dom@^6.28.0` per `CONVENTIONS.md` and `SEO-AND-INDEXING-GUIDE.md`.
 - **Vercel routing & preset:** `vercel.json` pins `"framework": "vite"`, `"regions": ["bom1"]`, bundles `data/nppa/**` into `api/index.js`, and declares explicit page rewrites (`/docs`, `/playground`, `/status`, `/guides`, `/guides/:id`) with zero wildcard page catch-all (`portal-routing-config` compliant).
 - **Live source verification:** Verified `https://nppa.gov.in/en/therapeuticcategorywiseceilingpricelist` shows `Last Updated On: 26 Nov 2026` and five therapeutic category PDFs (`anti-cancer`, `anti-diabetes`, `anti-hiv`, `anti-tb`, `cardio`).
+
+## 2026-12-01 — Design & Data Contract Decisions (Stage 4a)
+
+- **Authoritative Source & Copyright Compliance (`NIC / GoI Policy`):**
+  - Primary ingestion source: `https://nppa.gov.in/en/therapeuticcategorywiseceilingpricelist` and its 5 linked therapeutic category PDFs (`anti-cancer`, `cardio`, `anti-diabetes`, `anti-hiv`, `anti-tb`).
+  - Excluded by design: `nppaipdms.gov.in` / Pharma Sahi Daam (session-based, no published open reuse terms, carries private brand-level market prices) and un-reconciled Gazette S.O. Devanagari tables outside the 5 category PDFs.
+  - License compliance (`https://nppa.gov.in/en/copyrightpolicy`): free reproduction in any format with accurate rendering, non-misleading context, and prominent attribution to `"National Pharmaceutical Pricing Authority (NPPA), Department of Pharmaceuticals, Ministry of Chemicals & Fertilizers, Government of India (nppa.gov.in)"`.
+- **Coordinate PDF Extraction & Serial-Continuity Safety Gate (`ingest/`):**
+  - `pdftotext -layout` scrambles slide-sized (`1152 x 648 pt`) NPPA PDF cells in content-stream order. Ingestion uses PyMuPDF (`pymupdf`) word-coordinate & table-geometry extraction (`page.get_text("words")` + row/column band clustering) to reconstruct each formulation row accurately.
+  - Safety invariants:
+    1. Every category PDF must be checked for serial continuity (`1..N` with zero unintended gaps/duplicates); footnotes are separated into category `footnotes` metadata.
+    2. Missing or blank prices in the source PDF are stored strictly as `price_excl_gst_inr: null` with `price_status: "missing_in_source"` — **never `0`**, never negative, and never guessed.
+    3. Every record carries `as_on`, `source_url`, and `source_sha256`.
+- **Canonical Data Contract (`data/nppa/*.json`):**
+  - Four committed JSON files: `data/nppa/formulations.json`, `data/nppa/categories.json`, `data/nppa/sources.json`, and `data/nppa/meta.json`.
+  - Field `price_excl_gst_inr` (`number | null`) encodes GST exclusion directly in the key name (`INR excluding GST`).
+- **Storage Choice (Committed Normalized JSON + In-Memory `Map` Indexes):**
+  - Chosen over SQLite (`better-sqlite3`) and external DBs: ~260–270 formulations across 5 categories (~100 KB total JSON) load in `<5 ms`, require zero external DB or native ABI compilation on Vercel Serverless (`bom1`), and produce clear git diffs under the weekly GitHub Actions SHA-256 check (`ingest.yml`).
+- **API Endpoints (`/v1`):**
+  - `GET /`, `GET /health`: Service info, dataset counts, scope statement (5 lists vs ~935 total DPCO formulations), endpoints list, NPPA attribution & disclaimer, rate limit (`100 req / 15 min / IP per server instance`), `status: "operational"`.
+  - `GET /v1/formulations`: Search & filter (`?q=`, `?category=`, `?form=`, `?priced=true|false`, `?min_price=`, `?max_price=`, `?limit=`, `?offset=`). Returns `400 INVALID_PARAM` on invalid numeric/boolean/array params and `404` listing valid values on unknown `category` or `form`.
+  - `GET /v1/formulations/:id`: Lookup by deterministic ID (e.g. `cardio-005`), returning full record, `as_on`, `source_url`, `source_sha256`, and category provenance.
+  - `GET /v1/categories`: All 5 therapeutic categories (`anti-cancer`, `cardio`, `anti-diabetes`, `anti-hiv`, `anti-tb`) with counts, `dosage_forms`, serial-continuity proof, `as_on`, `source_url`, and `source_sha256`.
+  - `GET /v1/categories/:slug`: Single category detail (`404 UNKNOWN_CATEGORY` with valid slugs if unknown).
+  - `GET /v1/sources`: Source PDF manifests (`url`, `listing_url`, `sha256`, `as_on`, `last_modified`, `pdf_created_at`, `fetched_at`, `pages`, `bytes`, `category`, `copyright_policy_url`), optionally filtered by `?category=`.
+  - `GET /v1/meta`: Scope statement, attribution, disclaimer, counts, dosage forms, and `latest_fetched_at`.
+- **Visual Identity (Clinical Pharmacopoeia & Statutory Price Gazette):**
+  - Differentiated from `laafon.com`, `Pharma Sahi Daam`, and all sibling portals (`india-fssai-additives-api` chlorophyll/alabaster, `india-nic-2025-api` Prussian blueprint/teal, `india-gi-tags-api` handloom/indigo/terracotta, `india-petroleum-api` petrol green/burnt orange, `gst-hsn-sac-api` cobalt paper, `ev-charging-stations-api` dark amber, `calendar-api` dark).
+  - Palette: Warm pharmacopoeia vellum canvas (`#FAF8F5`), crisp schedule card (`#FFFFFF`), recessed ledger header (`#F1ECE6`), deep zinc ink (`#18181B`), clinical graphite muted (`#52525B`), statutory burgundy-claret primary (`#7C1D3A`), apothecary slate-teal secondary (`#0F5257`), rust-amber caution (`#9A3412`) for missing-in-source prices & disclaimers, warm ledger hairline border (`#DDD6CE`).
+  - Typography: `Newsreader` (editorial pharmacopoeia serif headings), `Public Sans` (body UI), `IBM Plex Mono` (`tabular-nums` INR prices, serial IDs, SHA-256 digests, JSON). Light-mode only, zero eyebrow labels, zero centered hero stack, zero emoji icons, max 120ms CSS transitions disabled under `prefers-reduced-motion`.
+- **Manifest (`api.json`):** `deploy.portal_url`, `deploy.api_base_url`, `repo`, `routes`, and `submission.targets` stay `null` / `[]` until live deployment per `india-petroleum-api` convention so un-deployed guessed URLs are never probed.

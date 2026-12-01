@@ -1,0 +1,40 @@
+{
+  "manifest_version": 1,
+  "slug": "india-nppa",
+  "name": "India Drug Ceiling Prices (NPPA) API",
+  "one_liner": "Free, keyless REST API for India's NPPA Therapeutic Category Wise Drug Ceiling Prices (Anti-Cancer, Cardio, Anti-Diabetes, Anti-HIV, Anti-TB)",
+  "category": "Health",
+  "repo": null,
+  "source": {
+    "name": "National Pharmaceutical Pricing Authority (NPPA), Department of Pharmaceuticals, Ministry of Chemicals & Fertilizers, Government of India",
+    "url": "https://nppa.gov.in/en/therapeuticcategorywiseceilingpricelist",
+    "license": "NIC / Government of India Copyright Policy (nppa.gov.in/en/copyrightpolicy): free reproduction in any format with accurate rendering, non-misleading context, and prominent source attribution"
+  },
+  "not_provided": [
+    "Full ~935 DPCO 2013 scheduled formulations outside the five published Therapeutic Category Wise Ceiling Price PDFs (Anti-Cancer, Cardio, Anti-Diabetes, Anti-HIV, Anti-TB)",
+    "Private brand-level MRP data from Pharma Sahi Daam (nppaipdms.gov.in)",
+    "Clinical dosing, prescribing guidance, or GST-inclusive retail billing calculations (prices are ceiling prices excluding GST)"
+  ],
+  "stack": {
+    "runtime": "node22",
+    "backend": "express5",
+    "frontend": "react18-vite5",
+    "storage": "committed-json"
+  },
+  "deploy": {
+    "portal_url": null,
+    "api_base_url": null,
+    "health_path": "/health",
+    "warmup_path": "/v1/meta"
+  },
+  "routes": [],
+  "submission": {
+    "terms": [
+      "nppa",
+      "dpco 2013",
+      "india drug ceiling prices",
+      "essential medicines india"
+    ],
+    "targets": []
+  }
+}

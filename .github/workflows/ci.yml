@@ -18,4 +18,6 @@ jobs:
       - name: Install frontend dependencies
         run: npm --prefix frontend ci --no-audit --no-fund
       - name: Verify tests, build, and SEO
+        env:
+          SITE_URL: https://india-nppa-api.vercel.app
         run: npm run verify

@@ -4,7 +4,7 @@
   "name": "India Drug Ceiling Prices (NPPA) API",
   "one_liner": "Free, keyless REST API for India's NPPA Therapeutic Category Wise Drug Ceiling Prices (Anti-Cancer, Cardio, Anti-Diabetes, Anti-HIV, Anti-TB)",
   "category": "Health",
-  "repo": null,
+  "repo": "https://github.com/shrinivas-sn/india-nppa-api",
   "source": {
     "name": "National Pharmaceutical Pricing Authority (NPPA), Department of Pharmaceuticals, Ministry of Chemicals & Fertilizers, Government of India",
     "url": "https://nppa.gov.in/en/therapeuticcategorywiseceilingpricelist",
@@ -22,12 +22,25 @@
     "storage": "committed-json"
   },
   "deploy": {
-    "portal_url": null,
-    "api_base_url": null,
+    "portal_url": "https://india-nppa-api.vercel.app",
+    "api_base_url": "https://india-nppa-api.vercel.app",
     "health_path": "/health",
     "warmup_path": "/v1/meta"
   },
-  "routes": [],
+  "routes": [
+    { "path": "/", "base": "portal", "kind": "page" },
+    { "path": "/docs", "base": "portal", "kind": "page" },
+    { "path": "/playground", "base": "portal", "kind": "page" },
+    { "path": "/guides", "base": "portal", "kind": "page" },
+    { "path": "/status", "base": "portal", "kind": "page" },
+    { "path": "/v1/formulations?category=cardio&q=amlodipine", "base": "api", "kind": "api" },
+    { "path": "/v1/formulations/cardio-005", "base": "api", "kind": "api" },
+    { "path": "/v1/categories", "base": "api", "kind": "api" },
+    { "path": "/v1/categories/anti-cancer", "base": "api", "kind": "api" },
+    { "path": "/v1/sources", "base": "api", "kind": "api" },
+    { "path": "/v1/meta", "base": "api", "kind": "api" },
+    { "path": "/health", "base": "api", "kind": "api" }
+  ],
   "submission": {
     "terms": [
       "nppa",
@@ -35,6 +48,20 @@
       "india drug ceiling prices",
       "essential medicines india"
     ],
-    "targets": []
+    "targets": [
+      {
+        "repo": "public-apis/public-apis",
+        "pr": null,
+        "row": {
+          "title": "India Drug Ceiling Prices (NPPA)",
+          "url": "https://india-nppa-api.vercel.app/docs",
+          "description": "Official NPPA DPCO 2013 drug ceiling prices across 5 therapeutic categories",
+          "category": "Health",
+          "auth": "No",
+          "https": "Yes",
+          "cors": "Yes"
+        }
+      }
+    ]
   }
 }

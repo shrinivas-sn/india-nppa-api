@@ -83,16 +83,17 @@ export function createApp(options = {}) {
       status: 'operational',
     });
 
-  if (fs.existsSync(distDir)) {
-    app.use(express.static(distDir, { index: false }));
+  const staticDistDir = options.distDir ?? distDir;
+  if (fs.existsSync(staticDistDir)) {
+    app.use(express.static(staticDistDir, { index: false, redirect: false }));
     const sendPage = (file) => (req, res, next) =>
-      req.accepts(['json', 'html']) === 'html' ? res.sendFile(path.join(distDir, file)) : next();
+      req.accepts(['json', 'html']) === 'html' ? res.sendFile(path.join(staticDistDir, file)) : next();
     for (const page of PAGES) app.get(page, sendPage(page === '/' ? 'index.html' : `${page.slice(1)}/index.html`));
     app.get('/guides/:id', (req, res, next) =>
       req.accepts(['json', 'html']) === 'html' &&
       /^[a-z0-9-]+$/.test(req.params.id) &&
-      fs.existsSync(path.join(distDir, 'guides', req.params.id, 'index.html'))
-        ? res.sendFile(path.join(distDir, 'guides', req.params.id, 'index.html'))
+      fs.existsSync(path.join(staticDistDir, 'guides', req.params.id, 'index.html'))
+        ? res.sendFile(path.join(staticDistDir, 'guides', req.params.id, 'index.html'))
         : next(),
     );
   }
@@ -152,9 +153,9 @@ export function createApp(options = {}) {
       req.accepts(['json', 'html']) === 'html' &&
       req.path !== '/v1' &&
       !req.path.startsWith('/v1/') &&
-      fs.existsSync(path.join(distDir, '404.html'))
+      fs.existsSync(path.join(staticDistDir, '404.html'))
     ) {
-      return res.status(404).sendFile(path.join(distDir, '404.html'));
+      return res.status(404).sendFile(path.join(staticDistDir, '404.html'));
     }
     return res.status(404).json({
       success: false,

@@ -1,6 +1,9 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from '../src/app.js';
 import { NppaService, ApiError } from '../src/nppa-service.js';
@@ -170,6 +173,41 @@ describe('HTTP API envelopes, headers, rate limit, and JSON 404s (fixture)', () 
       assert.equal(errBody.error.code, 'INTERNAL_ERROR');
     } finally {
       await new Promise((resolve) => brokenServer.close(resolve));
+    }
+  });
+
+  it('serves prerendered directory routes like /docs and /guides/:id directly with 200 (no 301 trailing-slash redirect)', async () => {
+    const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), 'nppa-dist-'));
+    fs.mkdirSync(path.join(tmpDist, 'docs'), { recursive: true });
+    fs.mkdirSync(path.join(tmpDist, 'guides', 'sample-guide'), { recursive: true });
+    fs.writeFileSync(path.join(tmpDist, 'index.html'), '<html>home</html>');
+    fs.writeFileSync(path.join(tmpDist, 'docs', 'index.html'), '<html>docs</html>');
+    fs.writeFileSync(path.join(tmpDist, 'guides', 'index.html'), '<html>guides</html>');
+    fs.writeFileSync(path.join(tmpDist, 'guides', 'sample-guide', 'index.html'), '<html>sample-guide</html>');
+    fs.writeFileSync(path.join(tmpDist, '404.html'), '<html>404</html>');
+
+    const { app: staticApp } = createApp({ dataDir: fixtureDir, distDir: tmpDist, rateLimit: false, quiet: true });
+    const staticServer = http.createServer(staticApp);
+    await new Promise((resolve) => staticServer.listen(0, '127.0.0.1', resolve));
+    const staticUrl = `http://127.0.0.1:${staticServer.address().port}`;
+
+    try {
+      for (const [route, expected] of [
+        ['/docs', 'docs'],
+        ['/guides', 'guides'],
+        ['/guides/sample-guide', 'sample-guide'],
+      ]) {
+        const res = await fetch(`${staticUrl}${route}`, {
+          headers: { Accept: 'text/html' },
+          redirect: 'manual',
+        });
+        assert.equal(res.status, 200, `Expected 200 (no 301 redirect) for ${route}`);
+        const html = await res.text();
+        assert.ok(html.includes(expected));
+      }
+    } finally {
+      await new Promise((resolve) => staticServer.close(resolve));
+      fs.rmSync(tmpDist, { recursive: true, force: true });
     }
   });
 });

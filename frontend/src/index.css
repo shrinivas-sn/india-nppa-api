@@ -691,7 +691,7 @@ code {
   padding: 1rem 1.15rem;
 }
 .contact-when { font-weight: 500; color: var(--ink); margin-bottom: 0.35rem; }
-.contact-fields { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.9rem; }
+.contact-fields { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.9rem; }
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
@@ -710,8 +710,8 @@ code {
   font-size: 0.9rem;
 }
 .contact-primary-btn:hover { background: var(--primary-hover); text-decoration: none; }
-.contact-fallback { font-size: 0.85rem; color: var(--muted); margin: 0; }
-.about-updated { font-size: 0.86rem; color: var(--muted); margin-top: 1.5rem; margin-bottom: 0; }
+.contact-fallback { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.about-updated { font-size: 0.9rem; color: var(--muted); margin-top: 1.5rem; margin-bottom: 0; }
 
 /* Footer */
 .site-footer {
@@ -719,7 +719,7 @@ code {
   border-top: 1px solid var(--border);
   padding: 1.75rem 0;
   margin-top: 2rem;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 .footer-grid {

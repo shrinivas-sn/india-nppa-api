@@ -1,5 +1,6 @@
 {
   "name": "india-nppa-frontend",
+  "author": "Shrinivas Nemagoudar (https://www.shrinivasn.com/)",
   "version": "1.0.0",
   "private": true,
   "type": "module",

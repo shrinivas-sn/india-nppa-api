@@ -1,0 +1,8 @@
+{
+  "summary": "Why the India Drug Ceiling Prices (NPPA) API exists: NPPA ceiling prices under DPCO 2013 as JSON, who built it, and how to report issues.",
+  "problem": "NPPA publishes ceiling prices for scheduled medicines as separate PDFs by therapeutic category. Pharmacy, health and research software that needs to check a ceiling price has to read those PDFs by hand.",
+  "whyBuilt": "I built this API so the ceiling prices in NPPA's five therapeutic-category lists can be searched with one keyless request. Prices are shown excluding GST, exactly as NPPA publishes them, and are not medical advice.",
+  "audiences": ["Pharmacy and health-tech developers", "Public-health researchers and journalists", "Students of pharmaceutical pricing"],
+  "howMade": "The data is parsed from NPPA's Therapeutic Category Wise Ceiling Price PDFs (Anti-Cancer, Cardio, Anti-Diabetes, Anti-HIV and Anti-TB) and served as stored JSON.",
+  "updated": "2026-12-02"
+}

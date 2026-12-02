@@ -45,3 +45,9 @@ npm run ingest
 Code: MIT (see LICENSE). Data: NIC / Government of India Copyright Policy (nppa.gov.in/en/copyrightpolicy): free reproduction in any format with accurate rendering, non-misleading context, and prominent source attribution
 
 Attribution: Source: National Pharmaceutical Pricing Authority (NPPA), Government of India (nppa.gov.in) — Therapeutic Category Wise Ceiling Price List under DPCO 2013. Reproduced free of charge without modification of meaning under the NPPA Copyright Policy.
+
+<!-- identity:start -->
+## Built by
+
+Built and maintained by [Shrinivas Nemagoudar](https://www.shrinivasn.com/) ([GitHub](https://github.com/shrinivas-sn)). Why this API exists, and how to report a bug, a data error or a feature request: [About page](https://india-nppa-api.vercel.app/about).
+<!-- identity:end -->

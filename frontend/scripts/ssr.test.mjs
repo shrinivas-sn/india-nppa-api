@@ -150,3 +150,28 @@ test('guide pages include TechArticle JSON-LD', async () => {
   assert.equal(bc['@type'], 'BreadcrumbList');
   assert.equal(bc.itemListElement.length, 2);
 });
+
+test('SSR renders /about with required sections, mailto links, and footer byline on /', () => {
+  const identity = JSON.parse(fs.readFileSync(path.join(projectDir, 'src', 'content', 'identity.json'), 'utf8'));
+  const aboutHtml = renderRoute('/about');
+  assert.equal((aboutHtml.match(/<h1\b/gi) || []).length, 1, '/about expected 1 h1');
+  for (const heading of [
+    'Why this API exists',
+    'Who it is for',
+    'How the data is made',
+    'What it does not cover',
+    'Who built it',
+    'Contact and feedback',
+  ]) {
+    assert.ok(aboutHtml.includes(heading), `/about missing heading "${heading}"`);
+  }
+  assert.ok(aboutHtml.includes('id="contact"'), '/about missing id="contact"');
+  const mailtos = [...aboutHtml.matchAll(/href="mailto:([^"?]+)/gi)].map((m) => m[1]);
+  assert.equal(mailtos.filter((e) => e === identity.contact.primaryEmail).length, 4);
+  assert.equal(mailtos.filter((e) => e === identity.contact.secondaryEmail).length, 1);
+  assert.ok(aboutHtml.includes(identity.project.repo), '/about missing repo URL');
+
+  const homeHtml = renderRoute('/');
+  assert.ok(homeHtml.includes(identity.person.url), 'footer on / missing person.url');
+  assert.ok(homeHtml.includes('href="/about"'), 'footer on / missing /about link');
+});

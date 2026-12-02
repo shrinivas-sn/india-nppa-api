@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import identity from '../content/identity.json';
 import { NPPA_COPYRIGHT_URL, NPPA_LISTING_URL, REGULATION_LABEL, REPO_URL, SCOPE_NOTE } from '../content/site.js';
 
 export default function Footer() {
+  const { person, project } = identity;
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
@@ -17,6 +19,13 @@ export default function Footer() {
               NPPA Copyright Policy
             </a>
             ).
+          </p>
+          <p className="footer-attribution">
+            Built and maintained by <a href={person.url}>{person.name}</a> · <Link to="/about">About &amp; contact</Link>{' '}
+            ·{' '}
+            <a href={project.repo} target="_blank" rel="noopener noreferrer">
+              Source code on GitHub
+            </a>
           </p>
           <p className="footer-disclaimer">{SCOPE_NOTE}</p>
         </div>

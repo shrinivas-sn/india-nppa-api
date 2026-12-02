@@ -1,3 +1,6 @@
+import about from './about.json';
+import identity from './identity.json';
+
 export const PAGE_META = {
   '/': {
     title: 'India Drug Ceiling Prices (NPPA) API — DPCO 2013 Lookup',
@@ -23,6 +26,10 @@ export const PAGE_META = {
     title: 'Status & Provenance — India Drug Ceiling Prices API',
     description:
       'Live /health check, NPPA PDF SHA-256 verification digests, As-On edition dates, and normalized formulation coverage counts.',
+  },
+  '/about': {
+    title: `About ${identity.project.name} — why it exists and who built it`,
+    description: about.summary,
   },
 };
 

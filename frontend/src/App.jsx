@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import PlaygroundPage from './pages/PlaygroundPage.jsx';
 import StatusPage from './pages/StatusPage.jsx';
+import AboutPage from './pages/AboutPage.jsx';
 
 export function AppContent() {
   const [isOnline, setIsOnline] = useState(true);
@@ -35,6 +36,7 @@ export function AppContent() {
             <Route path="/guides" element={<GuidesPage />} />
             <Route path="/guides/:id" element={<GuidesPage />} />
             <Route path="/status" element={<StatusPage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </ErrorBoundary>

@@ -1,9 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import about from '../content/about.json';
 import identity from '../content/identity.json';
 
 export default function AboutPage() {
   const { person, contact, project } = identity;
+  const [selectedId, setSelectedId] = useState(contact.categories[0]?.id || 'bug');
+  const selected = contact.categories.find((c) => c.id === selectedId) || contact.categories[0];
+
+  const subject = encodeURIComponent(`[${project.slug}] ${selected.label}`);
+  const body = encodeURIComponent(selected.fields.map((f) => `${f}:\n\n`).join(''));
+  const mailHref = `mailto:${contact.primaryEmail}?subject=${subject}&body=${body}`;
 
   return (
     <div className="container page-stack">
@@ -73,39 +79,44 @@ export default function AboutPage() {
         <section className="guide-section">
           <h2 id="contact">Contact and feedback</h2>
           <p>
-            Email is the best way to reach me. Pick the topic that fits; the email opens with the details I need to
-            help.
+            Choose a topic to pre-fill the email with the details needed to help, or report bugs publicly on GitHub.
           </p>
-          {contact.categories.map((cat) => {
-            const subject = encodeURIComponent(`[${project.slug}] ${cat.label}`);
-            const body = encodeURIComponent(cat.fields.map((f) => `${f}:\n\n`).join(''));
-            return (
-              <div key={cat.id}>
-                <h3>{cat.label}</h3>
-                <p>{cat.when}</p>
-                <p>{`Include: ${cat.fields.join('; ')}`}</p>
-                <p>
-                  <a href={`mailto:${contact.primaryEmail}?subject=${subject}&body=${body}`}>
-                    {`Email about this (${contact.primaryEmail})`}
-                  </a>
-                </p>
-              </div>
-            );
-          })}
-          <p>
-            If that address does not reach you, write to{' '}
-            <a href={`mailto:${contact.secondaryEmail}`}>{contact.secondaryEmail}</a>.
-          </p>
-          <p>
-            Prefer a public bug report? Open an issue on{' '}
-            <a href={`${project.repo}/issues`} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            .
-          </p>
+
+          <div className="contact-topics" role="group" aria-label="Contact topics">
+            {contact.categories.map((cat) => {
+              const active = selected.id === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className={`contact-topic-btn${active ? ' active' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => setSelectedId(cat.id)}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="contact-box">
+            <p className="contact-when">{selected.when}</p>
+            <p className="contact-fields">{`Include: ${selected.fields.join(' · ')}`}</p>
+            <div className="contact-actions">
+              <a className="contact-primary-btn" href={mailHref}>
+                {`Email ${contact.primaryEmail}`}
+              </a>
+              <a href={`${project.repo}/issues`} target="_blank" rel="noopener noreferrer">
+                Open a GitHub issue
+              </a>
+            </div>
+            <p className="contact-fallback">
+              Backup email: <a href={`mailto:${contact.secondaryEmail}`}>{contact.secondaryEmail}</a>
+            </p>
+          </div>
         </section>
 
-        <p>{`Last updated: ${about.updated}`}</p>
+        <p className="about-updated">{`Last updated: ${about.updated}`}</p>
       </article>
     </div>
   );

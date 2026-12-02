@@ -6,7 +6,17 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { createServer, loadEnv } from 'vite';
 import { resolveSiteUrl } from './site-url.mjs';
-import { buildLlmsTxt, buildLlmsFullTxt, buildOpenApiSpec, buildTechArticleJsonLd, buildBreadcrumbListJsonLd, stripHtml } from './geo.mjs';
+import {
+  buildLlmsTxt,
+  buildLlmsFullTxt,
+  buildOpenApiSpec,
+  buildTechArticleJsonLd,
+  buildBreadcrumbListJsonLd,
+  buildWebApiGraph,
+  buildAboutPageGraph,
+  jsonLdScript,
+  stripHtml,
+} from './geo.mjs';
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(projectDir, 'dist');
@@ -32,6 +42,9 @@ try {
   const { PAGE_META, NOT_FOUND_META } = await vite.ssrLoadModule('/src/content/pageMeta.js');
   const { SITE_NAME } = await vite.ssrLoadModule('/src/content/site.js');
   const snapshot = JSON.parse(await fs.readFile(path.join(projectDir, 'src', 'generated', 'snapshot.json'), 'utf8'));
+  const manifest = JSON.parse(await fs.readFile(path.resolve(projectDir, '..', 'api.json'), 'utf8'));
+  const identity = JSON.parse(await fs.readFile(path.join(projectDir, 'src', 'content', 'identity.json'), 'utf8'));
+  const about = JSON.parse(await fs.readFile(path.join(projectDir, 'src', 'content', 'about.json'), 'utf8'));
 
   const buildDate = new Date().toISOString().slice(0, 10);
   const mainPages = [
@@ -40,14 +53,22 @@ try {
     { route: '/playground', file: path.join(distDir, 'playground', 'index.html'), breadcrumbLabel: 'API Playground' },
     { route: '/guides', file: path.join(distDir, 'guides', 'index.html'), breadcrumbLabel: 'Guides' },
     { route: '/status', file: path.join(distDir, 'status', 'index.html'), breadcrumbLabel: 'Status' },
-  ].map((page) => ({ ...page, ...PAGE_META[page.route] }));
+    {
+      route: '/about',
+      file: path.join(distDir, 'about', 'index.html'),
+      breadcrumbLabel: 'About',
+      aboutGraph: true,
+      title: `About ${identity.project.name} — why it exists and who built it`,
+      description: about.summary,
+    },
+  ].map((page) => ({ ...page, ...(PAGE_META[page.route] || {}) }));
 
   const guidePages = GUIDES.map((guide) => ({
     route: `/guides/${guide.id}`,
     file: path.join(distDir, 'guides', guide.id, 'index.html'),
     title: guide.seoTitle || guide.title,
     description: guide.summary,
-    article: buildTechArticleJsonLd({ guide, siteName: SITE_NAME, siteUrl, buildDate }),
+    article: buildTechArticleJsonLd({ guide, siteName: SITE_NAME, siteUrl, buildDate, identity }),
   }));
 
   const allPages = [...mainPages, ...guidePages];
@@ -86,15 +107,23 @@ try {
       }
     }
 
-    if (!page.includeWebApi || !siteUrl) {
+    if (page.includeWebApi && siteUrl) {
+      set(
+        /<!--WEBAPI-LD-START-->[\s\S]*?<!--WEBAPI-LD-END-->/,
+        `<!--WEBAPI-LD-START-->\n    ${jsonLdScript(buildWebApiGraph({ identity, manifest }))}\n    <!--WEBAPI-LD-END-->`,
+      );
+    } else {
       set(/[ \t]*<!--WEBAPI-LD-START-->[\s\S]*?<!--WEBAPI-LD-END-->\n?/, '');
     }
+    if (page.aboutGraph) {
+      set('</head>', `  ${jsonLdScript(buildAboutPageGraph({ identity, about, title: page.title }))}\n  </head>`);
+    }
     if (page.article) {
-      set('</head>', `  <script type="application/ld+json">${JSON.stringify(page.article)}</script>\n  </head>`);
+      set('</head>', `  ${jsonLdScript(page.article)}\n  </head>`);
     }
     if (page.breadcrumbLabel && siteUrl) {
       const bc = buildBreadcrumbListJsonLd({ route: page.route, label: page.breadcrumbLabel, siteUrl });
-      set('</head>', `  <script type="application/ld+json">${JSON.stringify(bc)}</script>\n  </head>`);
+      set('</head>', `  ${jsonLdScript(bc)}\n  </head>`);
     }
     return output.replace(/__SITE_URL__/g, siteUrl || '');
   }
@@ -109,10 +138,12 @@ try {
     );
 
   let docsBody = '';
+  let aboutBody = '';
   const guideBodies = [];
   for (const page of allPages) {
     const bodyHtml = render(page.route);
     if (page.route === '/docs') docsBody = stripHtml(bodyHtml);
+    if (page.route === '/about') aboutBody = stripHtml(bodyHtml);
     if (page.route.startsWith('/guides/')) {
       const id = page.route.slice('/guides/'.length);
       const guide = GUIDES.find((g) => g.id === id);
@@ -148,11 +179,13 @@ try {
     await fs.rm(path.join(distDir, 'robots.txt'), { force: true });
   }
 
-  const manifest = JSON.parse(await fs.readFile(path.resolve(projectDir, '..', 'api.json'), 'utf8'));
   const portalUrl = siteUrl || manifest.deploy?.portal_url || '';
-  await fs.writeFile(path.join(distDir, 'llms.txt'), buildLlmsTxt({ manifest, guides: GUIDES, portalUrl }));
-  await fs.writeFile(path.join(distDir, 'llms-full.txt'), buildLlmsFullTxt({ manifest, guides: GUIDES, portalUrl, docsBody, guideBodies }));
-  await fs.writeFile(path.join(distDir, 'openapi.json'), `${JSON.stringify(buildOpenApiSpec({ manifest }), null, 2)}\n`);
+  await fs.writeFile(path.join(distDir, 'llms.txt'), buildLlmsTxt({ manifest, guides: GUIDES, portalUrl, identity }));
+  await fs.writeFile(
+    path.join(distDir, 'llms-full.txt'),
+    buildLlmsFullTxt({ manifest, guides: GUIDES, portalUrl, docsBody, guideBodies, identity, aboutBody }),
+  );
+  await fs.writeFile(path.join(distDir, 'openapi.json'), `${JSON.stringify(buildOpenApiSpec({ manifest, identity }), null, 2)}\n`);
 
   console.log(`[prerender] Rendered ${allPages.length} pages and 404.html.`);
 } finally {

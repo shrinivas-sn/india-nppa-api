@@ -175,6 +175,8 @@ test('SSR renders /about with required sections, mailto links, and footer byline
   assert.ok(aboutHtml.includes(identity.project.repo), '/about missing repo URL');
 
   const homeHtml = renderRoute('/');
+  const headerMatch = homeHtml.match(/<header[\s\S]*?<\/header>/i);
+  assert.ok(headerMatch && headerMatch[0].includes('href="/about"'), 'header navbar missing /about link');
   const footerMatch = homeHtml.match(/<footer[\s\S]*?<\/footer>/i);
   assert.ok(footerMatch, 'missing <footer> on /');
   const footerHtml = footerMatch[0];

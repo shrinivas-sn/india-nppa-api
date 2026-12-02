@@ -23,6 +23,9 @@ export default function Navbar({ isOnline }) {
           <NavLink to="/guides" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
             Guides
           </NavLink>
+          <NavLink to="/about" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+            About
+          </NavLink>
           <NavLink to="/status" className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
             Status
             <span

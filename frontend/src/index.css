@@ -612,6 +612,7 @@ code {
   padding: 1.5rem;
 }
 .guide-meta-row { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
+.guide-header { border-bottom: 1px solid var(--border); padding-bottom: 0.9rem; margin-bottom: 1.1rem; }
 .guide-section { margin-top: 1.35rem; }
 
 .status-top {

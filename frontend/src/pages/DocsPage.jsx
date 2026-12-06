@@ -1,6 +1,6 @@
 import React from 'react';
 import CodeSnippet from '../components/CodeSnippet.jsx';
-import { NPPA_COPYRIGHT_URL, NPPA_LISTING_URL, REGULATION_LABEL } from '../content/site.js';
+import { NPPA_COPYRIGHT_URL, NPPA_LISTING_URL, REGULATION_LABEL, SCOPE_NOTE } from '../content/site.js';
 import { useOrigin } from '../lib/site.jsx';
 
 const ROUTES = [
@@ -156,11 +156,8 @@ export default function DocsPage() {
         </ul>
       </section>
       <section className="panel">
-        <h2>Machine-Readable Specifications</h2>
-        <p>
-          Download the <a href="/openapi.json">OpenAPI 3.1 specification</a> (<code>/openapi.json</code>) or the{' '}
-          <a href="/llms.txt">LLMs index</a> (<code>/llms.txt</code>).
-        </p>
+        <h2>Coverage</h2>
+        <p>{SCOPE_NOTE}</p>
       </section>
     </div>
   );

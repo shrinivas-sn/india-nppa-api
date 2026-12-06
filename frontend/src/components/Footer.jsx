@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import identity from '../content/identity.json';
-import { NPPA_COPYRIGHT_URL, NPPA_LISTING_URL, REGULATION_LABEL, SCOPE_NOTE } from '../content/site.js';
+import { NPPA_COPYRIGHT_URL, NPPA_LISTING_URL, REGULATION_LABEL } from '../content/site.js';
 
 export default function Footer() {
   const { person, project } = identity;
@@ -24,30 +24,13 @@ export default function Footer() {
               </a>
               ).
             </p>
-            <p className="footer-disclaimer">{SCOPE_NOTE}</p>
           </div>
 
           <nav className="footer-nav" aria-label="Footer navigation">
-            <p className="footer-nav-heading">Resources</p>
-            <ul className="footer-nav-list">
-              <li>
-                <Link to="/about">About &amp; contact</Link>
-              </li>
-              <li>
-                <Link to="/docs">API Docs</Link>
-              </li>
-              <li>
-                <Link to="/guides">Guides</Link>
-              </li>
-              <li>
-                <Link to="/status">Status &amp; provenance</Link>
-              </li>
-              <li>
-                <a href={project.repo} target="_blank" rel="noopener noreferrer">
-                  Source on GitHub
-                </a>
-              </li>
-            </ul>
+            <Link to="/about">About &amp; contact</Link>
+            <a href={project.repo} target="_blank" rel="noopener noreferrer">
+              Source on GitHub
+            </a>
           </nav>
         </div>
       </div>

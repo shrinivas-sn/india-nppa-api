@@ -127,7 +127,7 @@ export default function HomePage() {
     <div className="container page-stack">
       <section className="gazette-masthead">
         <div className="masthead-copy">
-          <h1>India Drug Ceiling Prices (NPPA) API</h1>
+          <h1>NPPA Drug Ceiling Price API (DPCO 2013)</h1>
           <p className="hero-lead">
             Keyless JSON lookup for statutory DPCO 2013 ceiling prices (INR excluding GST) across India&apos;s five
             published NPPA therapeutic category lists: Anti-Cancer, Cardio, Anti-Diabetes, Anti-HIV, and Anti-TB.

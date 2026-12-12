@@ -3,9 +3,9 @@ import identity from './identity.json';
 
 export const PAGE_META = {
   '/': {
-    title: 'India Drug Ceiling Prices (NPPA) API — DPCO 2013 Lookup',
+    title: 'NPPA Ceiling Price API — Free Drug Price Lookup India',
     description:
-      "Free, keyless REST API for India's NPPA Therapeutic Category Wise Drug Ceiling Prices (Anti-Cancer, Cardio, Anti-Diabetes, Anti-HIV, Anti-TB) under DPCO 2013.",
+      'Free, keyless API for NPPA drug ceiling prices under DPCO 2013: anti-cancer, cardiac, anti-diabetes, anti-HIV and anti-TB medicines. JSON.',
   },
   '/docs': {
     title: 'API Documentation — India Drug Ceiling Prices (NPPA)',

@@ -89,4 +89,33 @@ export const GUIDES = [
       },
     ],
   },
+  {
+    id: 'nppa-vs-dpco',
+    title: 'NPPA and DPCO 2013: The Authority and the Order',
+    seoTitle: 'NPPA vs DPCO: What Is the Difference?',
+    summary: `How NPPA (the statutory regulator) administers DPCO 2013 (the price control order), and how ${counts.formulations} scheduled ceiling prices across ${counts.categories} lists appear in /v1/meta.`,
+    readTime: '4 min read',
+    category: 'Regulation & Scope',
+    date: '2026-12-12',
+    keywords: ['NPPA vs DPCO', 'DPCO 2013', 'National Pharmaceutical Pricing Authority', 'India drug ceiling price'],
+    sections: [
+      {
+        heading: 'NPPA is the regulator; DPCO 2013 is the legal order',
+        content:
+          'The National Pharmaceutical Pricing Authority (NPPA, https://www.nppa.gov.in/en, checked 12/12/2026) is an independent government body under the Department of Pharmaceuticals, Ministry of Chemicals & Fertilizers. The Drugs (Prices Control) Order, 2013 (DPCO 2013) is the statutory order issued under Section 3 of the Essential Commodities Act, 1955—NPPA is the authority that administers and enforces DPCO 2013.',
+        code: 'curl "https://india-nppa-api.vercel.app/v1/meta"',
+      },
+      {
+        heading: 'How DPCO 2013 sets ceiling prices and monitors non-scheduled drugs',
+        content:
+          'Under DPCO 2013 (https://www.nppa.gov.in/en, checked 12/12/2026), scheduled formulations linked to Schedule I (aligned with the National List of Essential Medicines, NLEM) follow market-based ceiling pricing calculated from brands with 1% or more market share, whereas non-scheduled drugs are monitored for annual price increases. Under Paragraph 19 of DPCO 2013, NPPA can also fix retail or ceiling prices of drugs or medical devices in public interest, and enforce recovery of overcharged amounts.',
+        code: 'curl "https://india-nppa-api.vercel.app/v1/categories"',
+      },
+      {
+        heading: 'How NPPA and DPCO 2013 map to this API',
+        content: `Every response from GET /v1/meta reports authority (NPPA), legal order context (DPCO 2013 ceiling prices excluding GST), listing_url (https://nppa.gov.in/en/therapeuticcategorywiseceilingpricelist), and listing_updated_on (${snapshot.meta.listing_updated_on}), indexing ${counts.formulations} formulations across ${counts.categories} published therapeutic-category lists.`,
+        code: 'curl "https://india-nppa-api.vercel.app/v1/formulations?limit=5"',
+      },
+    ],
+  },
 ];

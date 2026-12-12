@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GUIDES } from './guidesData.js';
 
-test('guidesData has 3 complete guides with valid /v1/ API snippets and no slop filler', () => {
-  assert.equal(GUIDES.length, 3);
+test('guidesData has 4 complete guides with valid /v1/ API snippets and no slop filler', () => {
+  assert.equal(GUIDES.length, 4);
   for (const g of GUIDES) {
     assert.ok(g.id && g.title && g.summary);
     assert.ok(Array.isArray(g.sections) && g.sections.length >= 2);

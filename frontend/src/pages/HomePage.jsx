@@ -133,7 +133,10 @@ export default function HomePage() {
             published NPPA therapeutic category lists: Anti-Cancer, Cardio, Anti-Diabetes, Anti-HIV, and Anti-TB.
           </p>
           <div className="hero-actions">
-            <Link to="/playground" className="btn btn-primary">
+            <Link to="/nppa-price-list" className="btn btn-primary">
+              NPPA ceiling price list (five therapeutic categories)
+            </Link>
+            <Link to="/playground" className="btn btn-secondary">
               Open API Playground
             </Link>
             <Link to="/docs" className="btn btn-secondary">

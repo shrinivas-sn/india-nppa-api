@@ -185,3 +185,8 @@ test('SSR renders /about with required sections, mailto links, and footer byline
   assert.ok(footerHtml.includes('href="/about"'), 'footer on / missing /about link');
   assert.equal(footerHtml.split(identity.project.repo).length - 1, 1, 'footer should link repo once');
 });
+
+test('SSR renders /nppa-price-list page with H1', () => {
+  const html = renderRoute('/nppa-price-list');
+  assert.ok(html.includes('NPPA ceiling price list (five therapeutic categories)'), '/nppa-price-list missing H1');
+});

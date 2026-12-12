@@ -4,6 +4,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import Footer from './components/Footer.jsx';
 import Navbar from './components/Navbar.jsx';
 import DocsPage from './pages/DocsPage.jsx';
+import NppaPriceListPage from './pages/NppaPriceListPage.jsx';
 import GuidesPage from './pages/GuidesPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -32,6 +33,7 @@ export function AppContent() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/docs" element={<DocsPage />} />
+            <Route path="/nppa-price-list" element={<NppaPriceListPage />} />
             <Route path="/playground" element={<PlaygroundPage />} />
             <Route path="/guides" element={<GuidesPage />} />
             <Route path="/guides/:id" element={<GuidesPage />} />

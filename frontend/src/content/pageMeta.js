@@ -12,6 +12,11 @@ export const PAGE_META = {
     description:
       'Endpoint reference, query filters, error envelopes, rate limits, and NPPA copyright attribution for the keyless /v1 Drug Ceiling Prices API.',
   },
+  '/nppa-price-list': {
+    title: 'NPPA Ceiling Price List — Cancer, Cardiac, Diabetes Drugs',
+    description:
+      "NPPA ceiling prices for anti-cancer, cardiac, anti-diabetes, anti-HIV and anti-TB medicines under DPCO 2013, with NPPA's last update date.",
+  },
   '/playground': {
     title: 'API Playground — India Drug Ceiling Prices (NPPA)',
     description:

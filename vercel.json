@@ -15,6 +15,7 @@
     { "source": "/v1", "destination": "/api/index.js" },
     { "source": "/v1/(.*)", "destination": "/api/index.js" },
     { "source": "/docs", "destination": "/docs/index.html" },
+    { "source": "/nppa-price-list", "destination": "/nppa-price-list/index.html" },
     { "source": "/playground", "destination": "/playground/index.html" },
     { "source": "/status", "destination": "/status/index.html" },
     { "source": "/about", "destination": "/about/index.html" },

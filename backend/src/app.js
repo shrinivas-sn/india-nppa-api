@@ -45,7 +45,7 @@ export function createApp(options = {}) {
           legacyHeaders: false,
           handler: (req, res) => {
             res.setHeader('Cache-Control', 'no-store');
-            return res.status(429).json({
+            return res.set('Retry-After', String(Math.ceil((req.rateLimit.resetTime - Date.now()) / 1000))).status(429).json({
               success: false,
               error: {
                 code: 'RATE_LIMITED',

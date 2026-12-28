@@ -8,7 +8,7 @@
     "snapshot": "node scripts/build-snapshot.mjs",
     "og-image": "node scripts/og-image.mjs",
     "dev": "node scripts/build-snapshot.mjs && vite",
-    "build": "node scripts/build-snapshot.mjs && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/build-snapshot.mjs && vite build && node scripts/prerender.mjs && node scripts/credit.mjs",
     "preview": "vite preview",
     "verify:seo": "node scripts/verify-seo.mjs --dist dist",
     "test": "npm run snapshot && node --test scripts/*.test.mjs src/content/*.test.mjs",

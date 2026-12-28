@@ -1,3 +1,4 @@
+import RelatedApis from './components/RelatedApis';
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
@@ -43,6 +44,7 @@ export function AppContent() {
           </Routes>
         </ErrorBoundary>
       </main>
+      <RelatedApis />
       <Footer />
     </div>
   );

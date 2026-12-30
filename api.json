@@ -51,7 +51,7 @@
     "targets": [
       {
         "repo": "public-apis/public-apis",
-        "pr": 9710,
+        "pr": null,
         "row": {
           "title": "India Drug Ceiling Prices (NPPA)",
           "url": "https://india-nppa-api.vercel.app/docs",

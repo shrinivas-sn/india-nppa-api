@@ -33,7 +33,7 @@ export const PAGE_META = {
       'Live /health check, NPPA PDF SHA-256 verification digests, As-On edition dates, and normalized formulation coverage counts.',
   },
   '/about': {
-    title: `About ${identity.project.name} — why it exists and who built it`,
+    title: `About ${identity.project.name}`,
     description: about.summary,
   },
 };
